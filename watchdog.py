@@ -70,9 +70,8 @@ try:
         panel_ok = r.status in (200, 401)
 except Exception:
     panel_ok = False
-print("[fake panel]", "ok" if panel_ok else "down")
-if not panel_ok:
-    notes.append("fake panel unreachable")
+print("[fake panel]", "ok" if panel_ok else "unreachable-from-runner (skip alert)")
+# 注意：GA runner 到节点 3799 端口常被挡，面板探活只记录不告警，避免误报刷屏
 
 # 3) 续期
 ren, err = get(f"/api/client/dezerx/server-create/{UUID}/renewal")
