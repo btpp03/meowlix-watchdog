@@ -1,0 +1,24 @@
+name: meowlix-watchdog
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/10 * * * *"   # 原生 schedule 可能不触发，外部靠 cron-job.org dispatch
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: watchdog
+        env:
+          MEOWLIX_API_KEY: ${{ secrets.MEOWLIX_API_KEY }}
+          MEOWLIX_UUID: ${{ secrets.MEOWLIX_UUID }}
+          MEOWLIX_SID: ${{ secrets.MEOWLIX_SID }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python3 watchdog.py
