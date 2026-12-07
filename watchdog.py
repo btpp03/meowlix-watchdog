@@ -83,8 +83,11 @@ else:
         st, txt = http("POST", f"{API}/api/client/dezerx/server-create/{UUID}/renew", {}, H)
         print("[renew]", st, txt[:150])
         notes.append(f"RENEW {st}: {txt[:120]}")
+    elif ren.get("overdue") or ren.get("suspended"):
+        notes.append(f"OVERDUE/SUSPENDED: {json.dumps(ren)[:200]}")
     else:
-        notes.append(f"renewable=false renewAt={ren.get('renewAt')}")
+        # 未开窗口/未到期：只记录，不通知
+        pass
 
 # 4) TG 通知（只在异常/有动作时）
 if notes:
