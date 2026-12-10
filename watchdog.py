@@ -51,8 +51,11 @@ def get(path):
 
 notes = []
 
-# 1) 容器状态
+# 1) 容器状态（失败先重试一次，滤掉 CF 瞬时 5xx）
 res, err = get(f"/api/client/servers/{SID}/resources")
+if err:
+    time.sleep(20)
+    res, err = get(f"/api/client/servers/{SID}/resources")
 if err:
     notes.append("panel-api-fail: " + err)
 else:
