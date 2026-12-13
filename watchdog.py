@@ -57,7 +57,8 @@ if err:
     time.sleep(20)
     res, err = get(f"/api/client/servers/{SID}/resources")
 if err:
-    notes.append("panel-api-fail: " + err)
+    # 面板 API 挂（CF 5xx）不影响容器和假人，且看门狗此时也做不了任何操作 → 只记录不告警
+    print("[panel-api] unreachable, keepalive/renew skipped this run:", err)
 else:
     state = res["attributes"]["current_state"]
     print("[container]", state)
