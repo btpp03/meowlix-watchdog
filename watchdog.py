@@ -65,7 +65,9 @@ else:
     if state == "offline":
         st, txt = http("POST", f"{API}/api/client/servers/{SID}/power", {"signal": "start"}, H)
         print("[power start]", st)
-        notes.append(f"container offline → start ({st})")
+        # 自愈成功就静默；只有 start 失败才告警（面板状态可能和真实容器不同步）
+        if st not in (200, 204):
+            notes.append(f"container offline → start FAILED {st}: {txt[:100]}")
 
 # 2) 假人面板存活
 try:
